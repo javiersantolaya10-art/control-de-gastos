@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Presupuesto Mensual</title>
+  <link rel="stylesheet" href="budget.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Gestión financiera</p>
+        <h1>Presupuesto mensual</h1>
+        <p>Controla tus gastos, ahorros y porcentajes con gráficos interactivos.</p>
+      </div>
+      <div class="hero-card">
+        <div>
+          <span>Presupuesto</span>
+          <strong id="monthly-budget">€0.00</strong>
+        </div>
+        <div>
+          <span>Ahorro objetivo</span>
+          <strong id="saving-goal">€0.00</strong>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="control-panel">
+        <div class="form-card">
+          <h2>Registrar transacción</h2>
+          <form id="budget-form">
+            <label>
+              Tipo
+              <select id="type">
+                <option value="expense">Gasto</option>
+                <option value="saving">Ahorro</option>
+              </select>
+            </label>
+            <label>
+              Descripción
+              <input id="item-name" type="text" placeholder="Ej: Compra, renta, fondo" required />
+            </label>
+            <label>
+              Monto
+              <input id="item-amount" type="number" step="0.01" min="0" placeholder="0.00" required />
+            </label>
+            <label>
+              Fecha
+              <input id="item-date" type="date" required />
+            </label>
+            <label>
+              Categoría
+              <select id="item-category">
+                <option value="Alimentación">Alimentación</option>
+                <option value="Transporte">Transporte</option>
+                <option value="Vivienda">Vivienda</option>
+                <option value="Ocio">Ocio</option>
+                <option value="Salud">Salud</option>
+                <option value="Otros">Otros</option>
+              </select>
+            </label>
+            <button type="submit">Añadir</button>
+          </form>
+        </div>
+
+        <div class="summary-card">
+          <div class="budget-settings">
+            <label>
+              Presupuesto mensual
+              <input id="budget-input" type="number" step="0.01" min="0" />
+            </label>
+            <label>
+              Meta de ahorro
+              <input id="saving-goal-input" type="number" step="0.01" min="0" />
+            </label>
+            <button id="update-goals" type="button">Actualizar</button>
+          </div>
+          <h2>Resumen</h2>
+          <div class="stats-grid">
+            <div>
+              <p>Total gastos</p>
+              <strong id="total-expenses">€0.00</strong>
+            </div>
+            <div>
+              <p>Total ahorros</p>
+              <strong id="total-savings">€0.00</strong>
+            </div>
+            <div>
+              <p>Balance neto</p>
+              <strong id="net-balance">€0.00</strong>
+            </div>
+            <div>
+              <p>Porcentaje ahorrado</p>
+              <strong id="saving-percent">0%</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="charts-panel">
+        <div class="chart-card">
+          <div class="card-header">
+            <h2>Gastos vs Ahorros</h2>
+            <span id="chart-balance-label">Porcentaje mensual</span>
+          </div>
+          <canvas id="balanceChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+          <div class="card-header">
+            <h2>Gastos por categoría</h2>
+            <span>Distribución</span>
+          </div>
+          <canvas id="expenseChart"></canvas>
+        </div>
+      </section>
+
+      <section class="history-card">
+        <div class="card-header">
+          <h2>Historial de transacciones</h2>
+          <span>Últimas entradas del mes</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Fecha</th><th>Tipo</th><th>Descripción</th><th>Monto</th></tr>
+          </thead>
+          <tbody id="transaction-list"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src="budget.js"></script>
+</body>
+</html>
